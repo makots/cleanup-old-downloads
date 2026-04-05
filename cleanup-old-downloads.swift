@@ -36,7 +36,7 @@ do {
         }
 
         guard let modificationDate = resourceValues.contentModificationDate else {
-            logger.warning("Could not get modification date for \(itemURL.lastPathComponent), skipping")
+            logger.warning("Could not get modification date for \(itemURL.lastPathComponent, privacy: .public), skipping")
             continue
         }
 
@@ -45,10 +45,10 @@ do {
                 var resultingURL: NSURL?
                 try fileManager.trashItem(at: itemURL, resultingItemURL: &resultingURL)
                 let dateStr = dateFormatter.string(from: modificationDate)
-                logger.notice("Trashed: \(itemURL.lastPathComponent) (modified: \(dateStr))")
+                logger.notice("Trashed: \(itemURL.lastPathComponent, privacy: .public) (modified: \(dateStr, privacy: .public))")
                 trashedCount += 1
             } catch {
-                logger.error("Error trashing \(itemURL.lastPathComponent): \(error.localizedDescription)")
+                logger.error("Error trashing \(itemURL.lastPathComponent, privacy: .public): \(error.localizedDescription, privacy: .public)")
                 errorCount += 1
             }
         }
